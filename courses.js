@@ -6,7 +6,6 @@ const courses = [
     id: "arabic",
     title: "আরবি তরীকায়ে তালীম",
     description: "আরবি পাঠদান পদ্ধতি ও অনুশীলন",
-
     lessons: [
       {
         id: 1,
@@ -20,7 +19,6 @@ const courses = [
 
 ك ل م ن و ه ء ي`
       },
-
       {
         id: 2,
         title: "দ্বিতীয় পাঠ — হরকত",
@@ -33,7 +31,6 @@ const courses = [
 
 دَ  دِ  دُ`
       },
-
       {
         id: 3,
         title: "তৃতীয় পাঠ — অনুশীলন",
@@ -54,7 +51,6 @@ const courses = [
     id: "bangla",
     title: "বাংলা তরীকায়ে তালীম",
     description: "বাংলা পাঠদান পদ্ধতি ও অনুশীলন",
-
     lessons: [
       {
         id: 1,
@@ -72,7 +68,6 @@ const courses = [
 আ — আম
 ই — ইঁদুর`
       },
-
       {
         id: 2,
         title: "দ্বিতীয় পাঠ — ব্যঞ্জনবর্ণ",
@@ -90,7 +85,6 @@ const courses = [
 ক — কলম
 খ — খাতা`
       },
-
       {
         id: 3,
         title: "তৃতীয় পাঠ — শব্দ গঠন",
@@ -113,7 +107,6 @@ const courses = [
     id: "english",
     title: "ইংরেজি তরীকায়ে তালীম",
     description: "ইংরেজি পাঠদান পদ্ধতি ও অনুশীলন",
-
     lessons: [
       {
         id: 1,
@@ -129,7 +122,6 @@ O P Q R S T U
 
 V W X Y Z`
       },
-
       {
         id: 2,
         title: "Second Lesson — Small Letters",
@@ -144,7 +136,6 @@ o p q r s t u
 
 v w x y z`
       },
-
       {
         id: 3,
         title: "Third Lesson — Simple Words",
@@ -159,7 +150,22 @@ Egg
 Fish`
       }
     ]
+  },
+
+  // উর্দু বিভাগ
+  {
+    id: "urdu",
+    title: "উর্দু তরীকায়ে তালীম",
+    description: "উর্দু পাঠদান পদ্ধতি ও অনুশীলন",
+    lessons: []
+  },
+
+  // গণিত বিভাগ
+  {
+    id: "math",
+    title: "গণিত তরীকায়ে তালীম",
+    description: "প্রাথমিক গণিত পাঠ ও অনুশীলন",
+    lessons: []
   }
 
-  
 ];
