@@ -6,9 +6,6 @@ const readingPage = document.getElementById("readingPage");
 const lessonHeading = document.getElementById("lessonHeading");
 const lessonDescription = document.getElementById("lessonDescription");
 const lessonList = document.getElementById("lessonList");
-const lessonContent = document.getElementById("lessonContent");
-const lessonTitle = document.getElementById("lessonTitle");
-const lessonBody = document.getElementById("lessonBody");
 
 const backToHome = document.getElementById("backToHome");
 const homeLink = document.getElementById("homeLink");
@@ -16,9 +13,6 @@ const navHome = document.getElementById("navHome");
 const navCourses = document.getElementById("navCourses");
 const menuToggle = document.getElementById("menuToggle");
 const navMenu = document.getElementById("navMenu");
-
-let currentCourse = null;
-let currentLessonButton = null;
 
 // বিভাগ দেখানো
 function showCourses() {
@@ -46,23 +40,20 @@ function showCourses() {
     card.append(number, title, description, action);
 
     card.addEventListener("click", () => {
-      showLessons(course);
+      location.href = `index.html?course=${encodeURIComponent(course.id)}`;
     });
 
     courseGrid.appendChild(card);
   });
 }
 
-// পাঠের তালিকা দেখানো
+// একটি বিভাগের পাঠের তালিকা
 function showLessons(course) {
-  currentCourse = course;
-  currentLessonButton = null;
-
   lessonHeading.textContent = course.title;
-  lessonDescription.textContent = course.description || "নিচের তালিকা থেকে পাঠ নির্বাচন করুন।";
+  lessonDescription.textContent =
+    course.description || "নিচের তালিকা থেকে পাঠ নির্বাচন করুন।";
 
   lessonList.replaceChildren();
-  lessonContent.hidden = true;
 
   course.lessons.forEach((lesson, index) => {
     const button = document.createElement("button");
@@ -78,14 +69,8 @@ function showLessons(course) {
     button.append(number, title);
 
     button.addEventListener("click", () => {
-      if (currentLessonButton) {
-        currentLessonButton.classList.remove("active");
-      }
-
-      currentLessonButton = button;
-      button.classList.add("active");
-
-      showLesson(lesson);
+      location.href =
+        `lesson.html?course=${encodeURIComponent(course.id)}&lesson=${encodeURIComponent(lesson.id)}`;
     });
 
     lessonList.appendChild(button);
@@ -93,49 +78,17 @@ function showLessons(course) {
 
   homePage.hidden = true;
   readingPage.hidden = false;
-
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo(0, 0);
 }
 
-// একটি পাঠের বিস্তারিত দেখানো
-function showLesson(lesson) {
-  lessonTitle.textContent = lesson.title;
-  lessonBody.replaceChildren();
-
-  const content = document.createElement("div");
-
-  content.className =
-    lesson.type === "arabic"
-      ? "lesson-arabic"
-      : "lesson-bangla";
-
-  content.textContent = lesson.content || "এই পাঠের বিষয়বস্তু এখনো যুক্ত করা হয়নি।";
-
-  lessonBody.appendChild(content);
-
-  lessonContent.hidden = false;
-
-  lessonContent.scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
-}
-
-// হোম পেজে ফিরে যাওয়া
+// হোম পেজে ফেরা
 function goHome() {
-  readingPage.hidden = true;
-  homePage.hidden = false;
-
-  currentCourse = null;
-  currentLessonButton = null;
-
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  location.href = "index.html";
 }
 
 // মোবাইল মেনু
 menuToggle.addEventListener("click", () => {
   const isOpen = navMenu.classList.toggle("open");
-
   menuToggle.setAttribute("aria-expanded", String(isOpen));
 });
 
@@ -144,33 +97,36 @@ function closeMenu() {
   menuToggle.setAttribute("aria-expanded", "false");
 }
 
-homeLink.addEventListener("click", (event) => {
+homeLink.addEventListener("click", event => {
   event.preventDefault();
   goHome();
-  closeMenu();
 });
 
-navHome.addEventListener("click", (event) => {
+navHome.addEventListener("click", event => {
   event.preventDefault();
   goHome();
-  closeMenu();
 });
 
-navCourses.addEventListener("click", (event) => {
+navCourses.addEventListener("click", event => {
   event.preventDefault();
   goHome();
-  closeMenu();
-
-  document.getElementById("courses").scrollIntoView({
-    behavior: "smooth"
-  });
 });
 
 backToHome.addEventListener("click", goHome);
 
-// বর্তমান বছর
 document.getElementById("currentYear").textContent =
   new Date().getFullYear();
 
-// শুরুতে বিভাগ দেখানো
+// শুরুতে বিভাগ অথবা নির্বাচিত বিভাগের পাঠ দেখানো
 showCourses();
+
+const params = new URLSearchParams(location.search);
+const courseId = params.get("course");
+
+if (courseId) {
+  const selectedCourse = courses.find(course => course.id === courseId);
+
+  if (selectedCourse) {
+    showLessons(selectedCourse);
+  }
+}
