@@ -87,18 +87,25 @@ function showLessons(courseId) {
 
 
 // Display selected lesson
+
 function showLesson(lesson) {
   lessonTitle.textContent = lesson.title;
   lessonBody.replaceChildren();
 
-  const paragraph = document.createElement("p");
-  paragraph.textContent = lesson.content || "এই পাঠের বিষয়বস্তু এখনো যুক্ত করা হয়নি।";
+  if (lesson.content) {
+    const content = document.createElement("div");
+    content.className = lesson.type === "arabic"
+      ? "lesson-arabic"
+      : "lesson-bangla";
 
-  lessonBody.appendChild(paragraph);
+    content.textContent = lesson.content;
+    lessonBody.appendChild(content);
+  }
+
   lessonContent.hidden = false;
-
   lessonContent.scrollIntoView({ behavior: "smooth" });
 }
+
 
 
 // Back to course list
