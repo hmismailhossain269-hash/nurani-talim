@@ -530,3 +530,74 @@ body {
     font-size: 17px;
   }
 }
+
+
+
+
+/* Separate Lesson Page */
+.lesson-page {
+  min-height: 70vh;
+  padding: 35px 16px 60px;
+  background: #f7f9f6;
+}
+
+.lesson-page-inner {
+  max-width: 850px;
+  margin: auto;
+}
+
+.lesson-page-heading {
+  text-align: center;
+  padding: 30px 15px 25px;
+}
+
+.lesson-page-heading h1 {
+  color: #063b2e;
+  font-size: 30px;
+  margin-top: 8px;
+  line-height: 1.6;
+}
+
+.lesson-page-content {
+  background: white;
+  border: 1px solid #e5e9e3;
+  border-radius: 10px;
+  padding: 30px;
+  box-shadow: 0 8px 25px #063b2e0d;
+  min-height: 220px;
+}
+
+.lesson-page-content .lesson-arabic {
+  font-size: 32px;
+}
+
+.lesson-page-content .lesson-bangla {
+  font-size: 19px;
+}
+
+@media (max-width: 600px) {
+  .lesson-page {
+    padding: 20px 12px 40px;
+  }
+
+  .lesson-page-heading {
+    padding: 25px 8px;
+  }
+
+  .lesson-page-heading h1 {
+    font-size: 24px;
+  }
+
+  .lesson-page-content {
+    padding: 19px;
+  }
+
+  .lesson-page-content .lesson-arabic {
+    font-size: 27px;
+  }
+
+  .lesson-page-content .lesson-bangla {
+    font-size: 17px;
+  }
+}
+
