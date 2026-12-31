@@ -88,23 +88,61 @@ function showLessons(courseId) {
 
 // Display selected lesson
 
+
 function showLesson(lesson) {
   lessonTitle.textContent = lesson.title;
   lessonBody.replaceChildren();
 
+  // বাংলা ও আরবি লেখা
   if (lesson.content) {
     const content = document.createElement("div");
-    content.className = lesson.type === "arabic"
-      ? "lesson-arabic"
-      : "lesson-bangla";
+    content.className =
+      lesson.type === "arabic"
+        ? "lesson-arabic"
+        : "lesson-bangla";
 
     content.textContent = lesson.content;
     lessonBody.appendChild(content);
   }
 
+  // PDF বই ও নোট
+  if (lesson.pdf) {
+    const pdfLink = document.createElement("a");
+    pdfLink.href = lesson.pdf;
+    pdfLink.target = "_blank";
+    pdfLink.rel = "noopener noreferrer";
+    pdfLink.textContent = "📄 PDF বই / নোট খুলুন";
+    pdfLink.className = "pdf-link";
+    lessonBody.appendChild(pdfLink);
+  }
+
+  // অডিও পাঠ
+  if (lesson.audio) {
+    const audioBox = document.createElement("div");
+    audioBox.className = "lesson-audio";
+
+    const heading = document.createElement("h3");
+    heading.textContent = "অডিও পাঠ";
+
+    const audio = document.createElement("audio");
+    audio.controls = true;
+    audio.preload = "none";
+    audio.src = lesson.audio;
+
+    audioBox.append(heading, audio);
+    lessonBody.appendChild(audioBox);
+  }
+
+  if (!lesson.content && !lesson.pdf && !lesson.audio) {
+    const message = document.createElement("p");
+    message.textContent = "এই পাঠের বিষয়বস্তু এখনো যুক্ত করা হয়নি।";
+    lessonBody.appendChild(message);
+  }
+
   lessonContent.hidden = false;
   lessonContent.scrollIntoView({ behavior: "smooth" });
 }
+
 
 
 
