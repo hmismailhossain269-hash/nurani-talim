@@ -180,65 +180,124 @@ body {
   color: var(--muted);
 }
 
-/* Category cards */
 
+/* Premium Category Cards */
 .course-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+  gap: 22px;
+  margin-top: 25px;
 }
 
 .course-card {
+  position: relative;
   width: 100%;
+  min-height: 225px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   text-align: left;
   font-family: inherit;
-  background: white;
-  border: 1px solid var(--border);
-  border-top: 4px solid var(--green);
-  padding: 23px;
-  border-radius: 8px;
+  color: white;
+  background: linear-gradient(145deg, #075b43, #063b2e 75%);
+  border: 1px solid #c9a84f;
+  border-radius: 12px;
+  padding: 25px 23px;
   cursor: pointer;
-  transition: .25s;
-  color: var(--text);
+  box-shadow: 0 7px 20px #063b2e20;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.course-card::before {
+  content: "";
+  position: absolute;
+  width: 145px;
+  height: 145px;
+  border: 1px solid #d9b45b35;
+  border-radius: 50%;
+  right: -55px;
+  top: -55px;
+}
+
+.course-card::after {
+  content: "";
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  border: 1px solid #d9b45b25;
+  border-radius: 50%;
+  right: -28px;
+  top: -28px;
 }
 
 .course-card:hover {
-  transform: translateY(-5px);
-  border-top-color: var(--gold);
-  box-shadow: 0 10px 25px #063b2e12;
+  transform: translateY(-7px);
+  box-shadow: 0 14px 30px #063b2e35;
+  border-color: #f2d98a;
 }
 
 .course-number {
-  display: inline-flex;
+  position: relative;
+  z-index: 1;
+  display: flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
-  background: var(--cream);
-  color: var(--green);
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(145deg, #f2d98a, #c9a84f);
+  color: #063b2e;
+  border: 2px solid #fff3c4;
   border-radius: 50%;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
-  margin-bottom: 13px;
+  margin-bottom: 18px;
+  box-shadow: 0 3px 10px #00000025;
 }
 
 .course-card h3 {
-  color: var(--green-dark);
-  font-size: 19px;
-  margin-bottom: 5px;
+  position: relative;
+  z-index: 1;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 7px;
 }
 
 .course-card p {
-  color: var(--muted);
+  position: relative;
+  z-index: 1;
+  color: #d5e9df;
   font-size: 14px;
 }
 
 .course-action {
-  display: block;
-  color: var(--green);
-  font-weight: 600;
-  margin-top: 16px;
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  color: #f2d98a;
+  font-weight: 700;
+  margin-top: auto;
+  padding-top: 18px;
 }
+
+/* Mobile Card Design */
+@media (max-width: 700px) {
+  .course-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .course-card {
+    min-height: 190px;
+    padding: 21px;
+  }
+
+  .course-card h3 {
+    font-size: 19px;
+  }
+}
+
 
 /* About */
 
