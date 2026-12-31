@@ -825,3 +825,24 @@ body {
   }
 }
 
+
+
+
+/* Remove Extra Space Above Course Cards */
+#courses {
+  padding-top: 25px !important;
+  padding-bottom: 45px;
+}
+
+#courses .course-grid {
+  margin-top: 0 !important;
+}
+
+@media (max-width: 600px) {
+  #courses {
+    padding-top: 18px !important;
+    padding-bottom: 30px;
+  }
+}
+
+
