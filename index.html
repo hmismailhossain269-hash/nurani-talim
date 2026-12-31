@@ -5,81 +5,105 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#063b2e">
+  <meta name="description" content="নূরানী তরীকায়ে তালীম - শিক্ষকদের জন্য পাঠভিত্তিক শিক্ষাসামগ্রী।">
   <title>নূরানী তরীকায়ে তালীম</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
+
 <body>
 
-  <!-- Header -->
-  <header class="header">
-    <a href="index.html" class="brand">
-      <img src="assets/logo.png" alt="লোগো"
-           class="site-logo" onerror="this.style.display='none'">
+<header class="header">
+  <div class="nav-container">
+    <a href="#" class="brand" id="homeLink">
+      <img src="assets/logo.png" alt="লোগো" class="site-logo"
+           onerror="this.style.display='none'">
       <span>নূরানী তরীকায়ে তালীম</span>
     </a>
 
     <button class="menu-toggle" id="menuToggle"
-            aria-label="মেনু খুলুন">☰</button>
+            aria-label="মেনু খুলুন" aria-expanded="false">
+      ☰
+    </button>
 
-    <nav class="nav" id="mainNav">
-      <a href="#home">হোম</a>
-      <a href="#courses">পাঠসমূহ</a>
-      <a href="#about">পরিচিতি</a>
+    <nav class="nav-menu" id="navMenu">
+      <a href="#" id="navHome">হোম</a>
+      <a href="#courses" id="navCourses">বিভাগসমূহ</a>
     </nav>
-  </header>
+  </div>
+</header>
 
-  <!-- Compact Hero -->
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-content">
-        <p class="hero-tag">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+<main>
+
+  <!-- হোম পেজ -->
+  <section id="homePage">
+
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
         <h1>নূরানী তরীকায়ে তালীম</h1>
-        <p>নূরানী শিক্ষকদের জন্য একটি ডিজিটাল পাঠদান সহায়িকা</p>
-        <a href="#courses" class="hero-btn">পাঠসমূহ দেখুন</a>
+        <p>ইসলামিক শিক্ষার পাঠসমূহ সহজভাবে পড়ুন ও শিখুন।</p>
+        <a href="#courses" class="hero-button">পাঠ শুরু করুন ↓</a>
       </div>
     </section>
 
-   
-<!-- Courses -->
-<section class="section" id="courses">
-  <h2>পাঠদানের বিভাগ</h2>
-  <p>আপনার প্রয়োজনীয় বিভাগ নির্বাচন করুন।</p>
+    <section class="section" id="courses">
+      <div class="section-heading">
+        <span class="eyebrow">LEARNING MATERIALS</span>
+        <h2>পাঠদানের বিভাগ</h2>
+        <p>আপনার প্রয়োজনীয় বিভাগ নির্বাচন করুন।</p>
+      </div>
 
-  <div class="course-grid" id="courseGrid">
-    <!-- বিভাগগুলো courses.js থেকে আসবে -->
-  </div>
-</section>
-
-<!-- Lessons -->
-<section class="section lessons-section" id="lessons" hidden>
-  <button id="backToCourses" class="back-btn">
-    ← সকল বিভাগ
-  </button>
-
-  <h2 id="lessonHeading">পাঠের তালিকা</h2>
-  <p id="lessonDescription"></p>
-
-  <div id="lessonList" class="lesson-list"></div>
-
-  <article id="lessonContent" class="lesson-content" hidden>
-    <h3 id="lessonTitle"></h3>
-    <div id="lessonBody"></div>
-  </article>
-</section>
-
-
-    <section class="section about" id="about">
-      <h2>আমাদের উদ্দেশ্য</h2>
-      <p>নূরানী শিক্ষকদের পাঠদান সহজ ও সুন্দর করতে প্রয়োজনীয়
-      শিক্ষাসামগ্রী এক জায়গায় তুলে ধরা।</p>
+      <div class="course-grid" id="courseGrid"></div>
     </section>
-  </main>
 
-  <footer>
-    <p>© নূরানী তরীকায়ে তালীম</p>
-  </footer>
+    <section class="about-section">
+      <h2>আমাদের উদ্দেশ্য</h2>
+      <p>
+        নূরানী শিক্ষার পাঠসমূহ শিক্ষক ও শিক্ষার্থীদের কাছে
+        সহজভাবে উপস্থাপন করাই আমাদের উদ্দেশ্য।
+      </p>
+    </section>
 
-  <script src="courses.js"></script>
+  </section>
+
+  <!-- পাঠের তালিকা ও বিস্তারিত -->
+  <section class="section reading-page" id="readingPage" hidden>
+
+    <button class="back-btn" id="backToHome">← সকল বিভাগ</button>
+
+    <div class="section-heading">
+      <span class="eyebrow">LESSON COLLECTION</span>
+      <h2 id="lessonHeading">পাঠের তালিকা</h2>
+      <p id="lessonDescription"></p>
+    </div>
+
+    <div class="lesson-layout">
+
+      <div class="lesson-list" id="lessonList"></div>
+
+      <article class="lesson-content" id="lessonContent" hidden>
+        <div class="reading-label">পাঠের বিস্তারিত</div>
+        <h2 id="lessonTitle"></h2>
+        <div class="reading-divider"></div>
+        <div id="lessonBody"></div>
+      </article>
+
+    </div>
+
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>© <span id="currentYear"></span> নূরানী তরীকায়ে তালীম</p>
+  <p>দ্বীনি শিক্ষার পথে একসঙ্গে।</p>
+</footer>
+
+<script src="courses.js"></script>
 <script src="app.js"></script>
+
 </body>
 </html>
