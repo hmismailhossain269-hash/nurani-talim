@@ -1,60 +1,65 @@
 
-/* ==================================
-   NOORANI TARIQAYE TALIM
-   Website Application
-================================== */
-
-// Elements
 const courseGrid = document.getElementById("courseGrid");
-const lessonsSection = document.getElementById("lessons");
+const homePage = document.getElementById("homePage");
+const readingPage = document.getElementById("readingPage");
+
 const lessonHeading = document.getElementById("lessonHeading");
 const lessonDescription = document.getElementById("lessonDescription");
 const lessonList = document.getElementById("lessonList");
 const lessonContent = document.getElementById("lessonContent");
 const lessonTitle = document.getElementById("lessonTitle");
 const lessonBody = document.getElementById("lessonBody");
-const backToCourses = document.getElementById("backToCourses");
 
+const backToHome = document.getElementById("backToHome");
+const homeLink = document.getElementById("homeLink");
+const navHome = document.getElementById("navHome");
+const navCourses = document.getElementById("navCourses");
+const menuToggle = document.getElementById("menuToggle");
+const navMenu = document.getElementById("navMenu");
 
-// Display all courses
+let currentCourse = null;
+let currentLessonButton = null;
+
+// বিভাগ দেখানো
 function showCourses() {
   courseGrid.replaceChildren();
 
-  courses.forEach(course => {
+  courses.forEach((course, index) => {
     const card = document.createElement("button");
     card.className = "course-card";
     card.type = "button";
 
     const number = document.createElement("span");
-    number.textContent = String(
-      courses.indexOf(course) + 1
-    ).padStart(2, "0");
+    number.className = "course-number";
+    number.textContent = String(index + 1).padStart(2, "0");
 
     const title = document.createElement("h3");
     title.textContent = course.title;
 
     const description = document.createElement("p");
-    description.textContent = course.description;
+    description.textContent = course.description || "";
 
-    card.append(number, title, description);
+    const action = document.createElement("span");
+    action.className = "course-action";
+    action.textContent = "পাঠসমূহ দেখুন →";
+
+    card.append(number, title, description, action);
 
     card.addEventListener("click", () => {
-      showLessons(course.id);
+      showLessons(course);
     });
 
     courseGrid.appendChild(card);
   });
 }
 
-
-// Display lessons of selected course
-function showLessons(courseId) {
-  const course = courses.find(item => item.id === courseId);
-
-  if (!course) return;
+// পাঠের তালিকা দেখানো
+function showLessons(course) {
+  currentCourse = course;
+  currentLessonButton = null;
 
   lessonHeading.textContent = course.title;
-  lessonDescription.textContent = course.description;
+  lessonDescription.textContent = course.description || "নিচের তালিকা থেকে পাঠ নির্বাচন করুন।";
 
   lessonList.replaceChildren();
   lessonContent.hidden = true;
@@ -65,7 +70,7 @@ function showLessons(courseId) {
     button.type = "button";
 
     const number = document.createElement("span");
-    number.textContent = `পাঠ ${index + 1}`;
+    number.textContent = `পাঠ ${String(index + 1).padStart(2, "0")}`;
 
     const title = document.createElement("strong");
     title.textContent = lesson.title;
@@ -73,89 +78,99 @@ function showLessons(courseId) {
     button.append(number, title);
 
     button.addEventListener("click", () => {
+      if (currentLessonButton) {
+        currentLessonButton.classList.remove("active");
+      }
+
+      currentLessonButton = button;
+      button.classList.add("active");
+
       showLesson(lesson);
     });
 
     lessonList.appendChild(button);
   });
 
-  document.getElementById("courses").hidden = true;
-  lessonsSection.hidden = false;
+  homePage.hidden = true;
+  readingPage.hidden = false;
 
-  lessonsSection.scrollIntoView({ behavior: "smooth" });
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-
-// Display selected lesson
-
-
+// একটি পাঠের বিস্তারিত দেখানো
 function showLesson(lesson) {
   lessonTitle.textContent = lesson.title;
   lessonBody.replaceChildren();
 
-  // বাংলা ও আরবি লেখা
-  if (lesson.content) {
-    const content = document.createElement("div");
-    content.className =
-      lesson.type === "arabic"
-        ? "lesson-arabic"
-        : "lesson-bangla";
+  const content = document.createElement("div");
 
-    content.textContent = lesson.content;
-    lessonBody.appendChild(content);
-  }
+  content.className =
+    lesson.type === "arabic"
+      ? "lesson-arabic"
+      : "lesson-bangla";
 
-  // PDF বই ও নোট
-  if (lesson.pdf) {
-    const pdfLink = document.createElement("a");
-    pdfLink.href = lesson.pdf;
-    pdfLink.target = "_blank";
-    pdfLink.rel = "noopener noreferrer";
-    pdfLink.textContent = "📄 PDF বই / নোট খুলুন";
-    pdfLink.className = "pdf-link";
-    lessonBody.appendChild(pdfLink);
-  }
+  content.textContent = lesson.content || "এই পাঠের বিষয়বস্তু এখনো যুক্ত করা হয়নি।";
 
-  // অডিও পাঠ
-  if (lesson.audio) {
-    const audioBox = document.createElement("div");
-    audioBox.className = "lesson-audio";
-
-    const heading = document.createElement("h3");
-    heading.textContent = "অডিও পাঠ";
-
-    const audio = document.createElement("audio");
-    audio.controls = true;
-    audio.preload = "none";
-    audio.src = lesson.audio;
-
-    audioBox.append(heading, audio);
-    lessonBody.appendChild(audioBox);
-  }
-
-  if (!lesson.content && !lesson.pdf && !lesson.audio) {
-    const message = document.createElement("p");
-    message.textContent = "এই পাঠের বিষয়বস্তু এখনো যুক্ত করা হয়নি।";
-    lessonBody.appendChild(message);
-  }
+  lessonBody.appendChild(content);
 
   lessonContent.hidden = false;
-  lessonContent.scrollIntoView({ behavior: "smooth" });
+
+  lessonContent.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
 }
 
+// হোম পেজে ফিরে যাওয়া
+function goHome() {
+  readingPage.hidden = true;
+  homePage.hidden = false;
 
+  currentCourse = null;
+  currentLessonButton = null;
 
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
 
-// Back to course list
-backToCourses.addEventListener("click", () => {
-  lessonsSection.hidden = true;
-  document.getElementById("courses").hidden = false;
+// মোবাইল মেনু
+menuToggle.addEventListener("click", () => {
+  const isOpen = navMenu.classList.toggle("open");
+
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
+});
+
+function closeMenu() {
+  navMenu.classList.remove("open");
+  menuToggle.setAttribute("aria-expanded", "false");
+}
+
+homeLink.addEventListener("click", (event) => {
+  event.preventDefault();
+  goHome();
+  closeMenu();
+});
+
+navHome.addEventListener("click", (event) => {
+  event.preventDefault();
+  goHome();
+  closeMenu();
+});
+
+navCourses.addEventListener("click", (event) => {
+  event.preventDefault();
+  goHome();
+  closeMenu();
 
   document.getElementById("courses").scrollIntoView({
     behavior: "smooth"
   });
 });
 
+backToHome.addEventListener("click", goHome);
 
-// Start website
+// বর্তমান বছর
+document.getElementById("currentYear").textContent =
+  new Date().getFullYear();
+
+// শুরুতে বিভাগ দেখানো
 showCourses();
