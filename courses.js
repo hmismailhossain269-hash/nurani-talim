@@ -11,11 +11,16 @@ const courses = [
     description: "আরবি পাঠদান পদ্ধতি",
     lessons: [
       {
-        id: 1,
-        title: "প্রথম পাঠ",
-        type: "arabic",
-content: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ"
-      },
+        
+{
+  id: 1,
+  title: "প্রথম পাঠ",
+  type: "arabic",
+  content: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+  pdf: "materials/lesson-1.pdf",
+  audio: "materials/lesson-1.mp3"
+}
+,
       {
         id: 2,
         title: "দ্বিতীয় পাঠ",
