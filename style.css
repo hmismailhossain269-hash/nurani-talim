@@ -601,3 +601,140 @@ body {
   }
 }
 
+
+
+/* Premium Reading Page */
+.lesson-page {
+  background:
+    radial-gradient(circle at top right, #e8f3ec 0, transparent 35%),
+    #f7f9f6;
+}
+
+.lesson-page-heading {
+  position: relative;
+  padding: 35px 15px 30px;
+}
+
+.lesson-page-heading h1 {
+  font-size: clamp(25px, 4vw, 34px);
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.lesson-page-heading .eyebrow {
+  display: inline-block;
+  background: #e5f2e9;
+  color: #087f5b;
+  padding: 5px 15px;
+  border-radius: 30px;
+  letter-spacing: 0;
+  font-size: 13px;
+}
+
+.lesson-page-content {
+  background: #fff;
+  border: 1px solid #e5e9e3;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 10px 35px #063b2e0c;
+}
+
+.lesson-page-content .lesson-arabic {
+  font-size: 34px;
+  line-height: 2.3;
+  padding: 25px;
+  border-right: 5px solid #d9b45b;
+  background: #fbfaf4;
+  border-radius: 7px;
+}
+
+.lesson-page-content .lesson-bangla {
+  font-size: 19px;
+  line-height: 2.2;
+  color: #34443b;
+}
+
+/* Previous and Next Lesson */
+.lesson-navigation {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.lesson-nav-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 17px 20px;
+  text-decoration: none;
+  background: white;
+  color: #063b2e;
+  border: 1px solid #dce7df;
+  border-radius: 9px;
+  transition: .25s;
+}
+
+.lesson-nav-btn span {
+  color: #087f5b;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.lesson-nav-btn strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.lesson-nav-btn.next {
+  text-align: right;
+  border-right: 4px solid #d9b45b;
+}
+
+.lesson-nav-btn.previous {
+  border-left: 4px solid #d9b45b;
+}
+
+.lesson-nav-btn:hover:not(.disabled) {
+  background: #063b2e;
+  color: white;
+  border-color: #d9b45b;
+  transform: translateY(-3px);
+}
+
+.lesson-nav-btn.disabled {
+  opacity: .45;
+  cursor: not-allowed;
+  pointer-events: none;
+  background: #f0f2ef;
+}
+
+@media (max-width: 600px) {
+  .lesson-page-content {
+    padding: 18px;
+  }
+
+  .lesson-page-content .lesson-arabic {
+    font-size: 28px;
+    padding: 17px;
+    line-height: 2.2;
+  }
+
+  .lesson-page-content .lesson-bangla {
+    font-size: 17px;
+  }
+
+  .lesson-navigation {
+    gap: 9px;
+  }
+
+  .lesson-nav-btn {
+    padding: 13px 10px;
+  }
+
+  .lesson-nav-btn strong {
+    font-size: 13px;
+  }
+}
+
+
