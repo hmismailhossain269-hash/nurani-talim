@@ -1,34 +1,116 @@
 
-// Mobile navigation
-const menuToggle = document.getElementById("menuToggle");
-const mainNav = document.getElementById("mainNav");
+/* ==================================
+   NOORANI TARIQAYE TALIM
+   Website Application
+================================== */
 
-if (menuToggle && mainNav) {
-  menuToggle.addEventListener("click", function () {
-    mainNav.classList.toggle("active");
+// Elements
+const courseGrid = document.getElementById("courseGrid");
+const lessonsSection = document.getElementById("lessons");
+const lessonHeading = document.getElementById("lessonHeading");
+const lessonDescription = document.getElementById("lessonDescription");
+const lessonList = document.getElementById("lessonList");
+const lessonContent = document.getElementById("lessonContent");
+const lessonTitle = document.getElementById("lessonTitle");
+const lessonBody = document.getElementById("lessonBody");
+const backToCourses = document.getElementById("backToCourses");
 
-    const isOpen = mainNav.classList.contains("active");
-    menuToggle.textContent = isOpen ? "✕" : "☰";
-    menuToggle.setAttribute(
-      "aria-label",
-      isOpen ? "মেনু বন্ধ করুন" : "মেনু খুলুন"
-    );
-  });
 
-  // Close menu after selecting a link
-  mainNav.querySelectorAll("a").forEach(function (link) {
-    link.addEventListener("click", function () {
-      mainNav.classList.remove("active");
-      menuToggle.textContent = "☰";
-      menuToggle.setAttribute("aria-label", "মেনু খুলুন");
+// Display all courses
+function showCourses() {
+  courseGrid.replaceChildren();
+
+  courses.forEach(course => {
+    const card = document.createElement("button");
+    card.className = "course-card";
+    card.type = "button";
+
+    const number = document.createElement("span");
+    number.textContent = String(
+      courses.indexOf(course) + 1
+    ).padStart(2, "0");
+
+    const title = document.createElement("h3");
+    title.textContent = course.title;
+
+    const description = document.createElement("p");
+    description.textContent = course.description;
+
+    card.append(number, title, description);
+
+    card.addEventListener("click", () => {
+      showLessons(course.id);
     });
+
+    courseGrid.appendChild(card);
   });
 }
 
-// Close menu when pressing Escape
-document.addEventListener("keydown", function (event) {
-  if (event.key === "Escape" && mainNav && menuToggle) {
-    mainNav.classList.remove("active");
-    menuToggle.textContent = "☰";
-  }
+
+// Display lessons of selected course
+function showLessons(courseId) {
+  const course = courses.find(item => item.id === courseId);
+
+  if (!course) return;
+
+  lessonHeading.textContent = course.title;
+  lessonDescription.textContent = course.description;
+
+  lessonList.replaceChildren();
+  lessonContent.hidden = true;
+
+  course.lessons.forEach((lesson, index) => {
+    const button = document.createElement("button");
+    button.className = "lesson-item";
+    button.type = "button";
+
+    const number = document.createElement("span");
+    number.textContent = `পাঠ ${index + 1}`;
+
+    const title = document.createElement("strong");
+    title.textContent = lesson.title;
+
+    button.append(number, title);
+
+    button.addEventListener("click", () => {
+      showLesson(lesson);
+    });
+
+    lessonList.appendChild(button);
+  });
+
+  document.getElementById("courses").hidden = true;
+  lessonsSection.hidden = false;
+
+  lessonsSection.scrollIntoView({ behavior: "smooth" });
+}
+
+
+// Display selected lesson
+function showLesson(lesson) {
+  lessonTitle.textContent = lesson.title;
+  lessonBody.replaceChildren();
+
+  const paragraph = document.createElement("p");
+  paragraph.textContent = lesson.content || "এই পাঠের বিষয়বস্তু এখনো যুক্ত করা হয়নি।";
+
+  lessonBody.appendChild(paragraph);
+  lessonContent.hidden = false;
+
+  lessonContent.scrollIntoView({ behavior: "smooth" });
+}
+
+
+// Back to course list
+backToCourses.addEventListener("click", () => {
+  lessonsSection.hidden = true;
+  document.getElementById("courses").hidden = false;
+
+  document.getElementById("courses").scrollIntoView({
+    behavior: "smooth"
+  });
 });
+
+
+// Start website
+showCourses();
