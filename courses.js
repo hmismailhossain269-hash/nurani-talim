@@ -18,4 +18,13 @@ const courses = [
     description: "ইংরেজি পাঠদান পদ্ধতি ও অনুশীলন",
     lessons: englishLessons
   }
+
+{
+    id: "Mathematics",
+    title: "গণীত তরীকায়ে তালীম",
+    description: "গণীত পাঠদান পদ্ধতি ও অনুশীলন",
+    lessons: MathematicsLessons
+  }
+
+  
 ];
