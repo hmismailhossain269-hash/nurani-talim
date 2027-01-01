@@ -20,10 +20,10 @@ const courses = [
   }
 
 {
-    id: "Mathematics",
+    id: "Math",
     title: "গণীত তরীকায়ে তালীম",
     description: "গণীত পাঠদান পদ্ধতি ও অনুশীলন",
-    lessons: MathematicsLessons
+    lessons: MathLessons
   }
 
   
