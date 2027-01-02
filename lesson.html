@@ -18,11 +18,24 @@
 
 <header class="header">
   <div class="nav-container">
-    <a href="index.html" class="brand">
-      <img src="assets/logo.png" alt="লোগো" class="site-logo"
-           onerror="this.style.display='none'">
-      <span>নূরানী তরীকায়ে তালীম</span>
+    <a href="index.html" class="brand" id="homeLink">
+      <img src="assets/logo.png" alt="নূরানী তরীকায়ে তালীম লোগো"
+           class="site-logo"
+           onerror="this.onerror=null;this.style.display='none'">
+
+      <span class="brand-text">
+        <strong>নূরানী তরীকায়ে তালীম</strong>
+        <small>NURANI TARIQAYE TALEEM</small>
+      </span>
     </a>
+
+    <button class="menu-toggle" id="menuToggle"
+            aria-label="মেনু খুলুন" aria-expanded="false">☰</button>
+
+    <nav class="nav-menu" id="navMenu">
+      <a href="index.html" id="navHome">হোম</a>
+      <a href="index.html#courses" id="navCourses">বিভাগসমূহ</a>
+    </nav>
   </div>
 </header>
 
@@ -42,28 +55,37 @@
     <article class="lesson-page-content" id="lessonBody">
     </article>
 
+    <nav class="lesson-navigation" id="lessonNavigation">
+      <a href="#" id="previousLesson" class="lesson-nav-btn previous">
+        <span>← আগের পাঠ</span>
+        <strong id="previousTitle">আগের পাঠ</strong>
+      </a>
 
+      <a href="#" id="nextLesson" class="lesson-nav-btn next">
+        <span>পরের পাঠ →</span>
+        <strong id="nextTitle">পরের পাঠ</strong>
+      </a>
+    </nav>
 
-<nav class="lesson-navigation" id="lessonNavigation">
-  <a href="#" id="previousLesson" class="lesson-nav-btn previous">
-    <span>← আগের পাঠ</span>
-    <strong id="previousTitle">আগের পাঠ</strong>
-  </a>
-
-  <a href="#" id="nextLesson" class="lesson-nav-btn next">
-    <span>পরের পাঠ →</span>
-    <strong id="nextTitle">পরের পাঠ</strong>
-  </a>
-</nav>
-
-
-    
   </div>
 </main>
 
 <footer class="footer">
-  <p>© <span id="currentYear"></span> নূরানী তরীকায়ে তালীম</p>
-  <p>দ্বীনি শিক্ষার পথে একসঙ্গে।</p>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-symbol">۞</div>
+      <h2>নূরানী তরীকায়ে তালীম</h2>
+      <span class="footer-english">NURANI TARIQAYE TALEEM</span>
+      <div class="footer-line"></div>
+      <p class="footer-message">নূরানী শিক্ষার প্রসারে আমাদের এই ক্ষুদ্র প্রচেষ্টা।</p>
+      <p class="footer-arabic">رَبِّ زِدْنِي عِلْمًا</p>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© <span id="currentYear"></span> নূরানী তরীকায়ে তালীম</p>
+      <p class="footer-credit">দ্বীনি শিক্ষার পথে একসঙ্গে।</p>
+    </div>
+  </div>
 </footer>
 
 <script src="courses/arabic.js"></script>
