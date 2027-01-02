@@ -7,24 +7,35 @@
   <meta name="theme-color" content="#063b2e">
   <meta name="description" content="নূরানী তরীকায়ে তালীম - শিক্ষকদের জন্য পাঠভিত্তিক শিক্ষাসামগ্রী।">
   <title>নূরানী তরীকায়ে তালীম</title>
+
   <link rel="stylesheet" href="style.css">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
+<!-- HEADER -->
 <header class="header">
   <div class="nav-container">
+
     <a href="#" class="brand" id="homeLink">
-      <img src="assets/logo.png" alt="লোগো" class="site-logo"
-           onerror="this.style.display='none'">
+
+      <img
+        src="assets/logo.png"
+        alt="নূরানী তরীকায়ে তালীম লোগো"
+        class="site-logo"
+        onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2247%22 fill=%22%23063b2e%22 stroke=%22%23d9b45b%22 stroke-width=%223%22/%3E%3Cpath d=%22M25 75V48Q50 5 75 48V75Z%22 fill=%22none%22 stroke=%22%23f2d98a%22 stroke-width=%223%22/%3E%3Cpath d=%22M35 75V53Q50 28 65 53V75%22 fill=%22%23d9b45b%22/%3E%3C/svg%3E'">
+
       <span>নূরানী তরীকায়ে তালীম</span>
+
     </a>
 
     <button class="menu-toggle" id="menuToggle"
-            aria-label="মেনু খুলুন" aria-expanded="false">
+      aria-label="মেনু খুলুন" aria-expanded="false">
       ☰
     </button>
 
@@ -32,8 +43,10 @@
       <a href="#" id="navHome">হোম</a>
       <a href="#courses" id="navCourses">বিভাগসমূহ</a>
     </nav>
+
   </div>
 </header>
+
 
 <main>
 
@@ -41,12 +54,23 @@
   <section id="homePage">
 
     <section class="hero">
+
       <div class="hero-inner">
-        <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+
+        <div class="bismillah">
+          بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+        </div>
+
         <h1>নূরানী তরীকায়ে তালীম</h1>
-        <p>ক্বারী বেলায়েত হোসেন (র) এর ভাষায় রচিত ঢাকা/ চট্টগ্রাম/ বরিশাল সহ সকল নূরানী বোর্ডের জন্য।</p>
+
+        <p>
+          ক্বারী বেলায়েত হোসেন (র) এর ভাষায় রচিত ঢাকা/ চট্টগ্রাম/ বরিশাল সহ সকল নূরানী বোর্ডের জন্য।
+        </p>
+
       </div>
+
     </section>
+
 
     <section class="section" id="courses">
 
@@ -54,36 +78,53 @@
 
     </section>
 
+
     <section class="about-section">
+
       <h2>আমাদের উদ্দেশ্য</h2>
+
       <p>
         নূরানী শিক্ষার পাঠসমূহ শিক্ষক ও শিক্ষার্থীদের কাছে
         সহজভাবে উপস্থাপন করাই আমাদের উদ্দেশ্য।
       </p>
+
     </section>
 
   </section>
 
+
   <!-- পাঠের তালিকা ও বিস্তারিত -->
   <section class="section reading-page" id="readingPage" hidden>
 
-    <button class="back-btn" id="backToHome">← সকল বিভাগ</button>
+    <button class="back-btn" id="backToHome">
+      ← সকল বিভাগ
+    </button>
 
     <div class="section-heading">
+
       <span class="eyebrow">LESSON COLLECTION</span>
+
       <h2 id="lessonHeading">পাঠের তালিকা</h2>
+
       <p id="lessonDescription"></p>
+
     </div>
+
 
     <div class="lesson-layout">
 
       <div class="lesson-list" id="lessonList"></div>
 
       <article class="lesson-content" id="lessonContent" hidden>
+
         <div class="reading-label">পাঠের বিস্তারিত</div>
+
         <h2 id="lessonTitle"></h2>
+
         <div class="reading-divider"></div>
+
         <div id="lessonBody"></div>
+
       </article>
 
     </div>
@@ -92,11 +133,45 @@
 
 </main>
 
+
+<!-- ISLAMIC FOOTER -->
 <footer class="footer">
-  <p>© <span id="currentYear"></span> নূরানী তরীকায়ে তালীম</p>
-  <p>দ্বীনি শিক্ষার পথে একসঙ্গে।</p>
+
+  <div class="footer-inner">
+
+    <div class="footer-brand">
+
+      <div class="footer-logo">۞</div>
+
+      <h2>نُورَانِي طَرِيقَةُ التَّعْلِيم</h2>
+
+      <h3>নূরানী তরীকায়ে তালীম</h3>
+
+      <p>দ্বীনি শিক্ষার পথে একসঙ্গে।</p>
+
+    </div>
+
+    <div class="footer-divider"></div>
+
+    <div class="footer-bottom">
+
+      <span>
+        © <span id="currentYear"></span>
+        নূরানী তরীকায়ে তালীম
+      </span>
+
+      <span class="footer-dua">
+        رَبِّ زِدْنِي عِلْمًا
+      </span>
+
+    </div>
+
+  </div>
+
 </footer>
 
+
+<!-- JAVASCRIPT -->
 <script src="courses/arabic.js"></script>
 <script src="courses/bangla.js"></script>
 <script src="courses/english.js"></script>
