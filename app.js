@@ -132,22 +132,5 @@ if (courseId) {
 }
 
 
-/* সব পেইজে মোবাইল মেনু চালু */
-const sharedMenuToggle = document.getElementById("menuToggle");
-const sharedNavMenu = document.getElementById("navMenu");
-
-if (sharedMenuToggle && sharedNavMenu) {
-  sharedMenuToggle.addEventListener("click", () => {
-    const isOpen = sharedNavMenu.classList.toggle("open");
-    sharedMenuToggle.setAttribute("aria-expanded", String(isOpen));
-  });
-
-  sharedNavMenu.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => {
-      sharedNavMenu.classList.remove("open");
-      sharedMenuToggle.setAttribute("aria-expanded", "false");
-    });
-  });
-}
 
 
